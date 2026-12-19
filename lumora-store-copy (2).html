@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4efff">
+<title>Milimistic Storez — Modern Store</title>
+<style>
+:root{--ink:#211a35;--muted:#766d88;--glass:rgba(255,255,255,.62);--line:rgba(255,255,255,.8);--purple:#7856e8;--pink:#eaa4d7}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:radial-gradient(circle at 10% 8%,#ffd8ee 0,transparent 30%),radial-gradient(circle at 90% 10%,#d8d4ff 0,transparent 32%),linear-gradient(135deg,#f8eaff,#e9f1ff 55%,#fce8f4);min-height:100vh}
+body:before,body:after{content:"";position:fixed;width:260px;height:260px;border-radius:50%;filter:blur(50px);opacity:.35;z-index:-1}body:before{background:#d9a4ff;left:-100px;bottom:5%}body:after{background:#ffb8d9;right:-90px;top:45%}
+.wrap{max-width:1180px;margin:auto;padding:22px}.glass{background:var(--glass);border:1px solid var(--line);box-shadow:0 14px 45px #58427b16;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+header{display:flex;align-items:center;justify-content:space-between;padding:13px 18px;border-radius:22px;position:sticky;top:12px;z-index:5}
+.brand{display:flex;gap:10px;align-items:center;font-weight:850;font-size:22px;letter-spacing:-.7px}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#8d6af4,#ef9acb);display:grid;place-items:center;color:white;font-size:19px}
+nav{display:flex;gap:22px}nav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:650}nav a:hover{color:var(--purple)}
+.actions{display:flex;gap:9px}.iconbtn{border:1px solid #ffffffb5;background:#ffffff90;border-radius:13px;padding:10px 13px;font-size:15px;cursor:pointer;color:var(--ink)}.cartcount{background:var(--purple);color:white;border-radius:99px;padding:2px 7px;font-size:11px;margin-left:4px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:25px;align-items:center;padding:55px 5px 38px}.eyebrow{color:var(--purple);font-weight:800;font-size:12px;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(38px,6vw,66px);line-height:1.02;letter-spacing:-3px;margin:14px 0}.hero h1 span{background:linear-gradient(90deg,#7753e7,#e27fbb);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);line-height:1.7;max-width:490px}.primary{border:0;border-radius:14px;background:linear-gradient(110deg,#7958e8,#b56be5);color:white;padding:14px 20px;font-weight:750;cursor:pointer;box-shadow:0 10px 25px #8a64dc44}.heroart{min-height:290px;border-radius:30px;display:grid;place-items:center;overflow:hidden;position:relative;background:linear-gradient(145deg,#ffffff9c,#d8c8ff77)}.orb{width:210px;height:210px;border-radius:50%;background:linear-gradient(145deg,#fff,#d5b7ff);box-shadow:inset -18px -18px 45px #a88bdc55,0 25px 50px #8761c944;display:grid;place-items:center;font-size:92px;transform:rotate(-12deg)}.float{position:absolute;padding:12px 16px;border-radius:15px;font-weight:750}.f1{top:25px;left:20px}.f2{right:20px;bottom:25px}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:22px 0 16px}.sectionhead h2{font-size:28px;letter-spacing:-1px;margin:5px 0}.sectionhead p{color:var(--muted);font-size:13px;margin:0}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.search{flex:1;min-width:190px;border:1px solid #fff;background:#ffffff9c;border-radius:13px;padding:12px 15px;font:inherit;outline:none}.chip{border:1px solid #fff;background:#ffffff8a;border-radius:13px;padding:10px 14px;cursor:pointer;color:var(--muted);font-weight:650}.chip.active{background:#7958e8;color:white}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.product{border-radius:21px;padding:12px;transition:.2s}.product:hover{transform:translateY(-4px);box-shadow:0 18px 40px #58427b22}.photo{height:170px;border-radius:15px;display:grid;place-items:center;font-size:65px;background:linear-gradient(145deg,#fce1f1,#e0dcff);position:relative;overflow:hidden}.photo:after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;border:1px solid #ffffff99}.tag{position:absolute;top:10px;left:10px;background:#ffffffc9;border-radius:99px;padding:5px 9px;font-size:10px;font-weight:800;color:#7254cf}.product h3{font-size:15px;margin:13px 2px 5px}.desc{font-size:12px;color:var(--muted);margin:0 2px 12px}.buyrow{display:flex;justify-content:space-between;align-items:center}.price{font-weight:850}.add{width:34px;height:34px;border:0;border-radius:11px;background:#7958e8;color:white;font-size:20px;cursor:pointer}
+footer{margin:45px 0 10px;text-align:center;color:var(--muted);font-size:12px}
+.overlay{position:fixed;inset:0;background:#24193655;z-index:10;display:none;justify-content:flex-end}.overlay.open{display:flex}.drawer{width:min(410px,100%);height:100%;padding:22px;overflow:auto;background:#f8f3ffed;backdrop-filter:blur(20px)}.drawerhead{display:flex;justify-content:space-between;align-items:center}.cartitem{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid #ddd3ef}.qty button{border:0;border-radius:8px;padding:4px 8px;cursor:pointer}.total{display:flex;justify-content:space-between;font-weight:850;font-size:19px;margin:20px 0}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr;padding-top:35px}.heroart{min-height:230px}nav{display:none}}
+@media(max-width:430px){.wrap{padding:12px}.grid{gap:10px}.product{padding:9px}.photo{height:135px;font-size:52px}.hero h1{letter-spacing:-2px}.brand{font-size:19px}}
+
+.ownerbtn{border:1px solid #fff;background:#ffffff90;border-radius:13px;padding:10px 13px;font-weight:700;cursor:pointer;color:var(--ink)}
+.panel{display:none;margin:24px 0;padding:22px;border-radius:22px}.panel.show{display:block}
+.panel h2{margin:4px 0 14px}.admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{width:100%;padding:12px 13px;border:1px solid #e4d9f4;border-radius:12px;background:#ffffffc9;font:inherit;color:var(--ink)}
+.fieldlabel{font-size:12px;color:var(--muted);font-weight:700;display:block;margin:8px 0 5px}
+.admin-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.smallbtn{border:0;border-radius:10px;padding:9px 12px;cursor:pointer;font-weight:700;background:#eee7ff;color:#6546c6}
+.productadmin{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #e8def4}
+.productadmin button{margin-left:5px}
+.notice{font-size:12px;line-height:1.6;color:#766d88;background:#ffffff9c;padding:12px;border-radius:12px;margin-top:12px}
+.modalbox{width:min(480px,100%);margin:auto;padding:23px;border-radius:22px;background:#f8f3ff}
+.payoption{display:flex;align-items:center;gap:9px;padding:10px;border:1px solid #e5dcf3;border-radius:11px;margin:8px 0;background:#ffffff9c}
+@media(max-width:600px){.admin-grid{grid-template-columns:1fr}.ownerbtn{padding:9px;font-size:12px}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="glass">
+  <div class="brand"><div class="logo">✦</div>Milimistic Storez</div>
+  <nav><a href="#home">Home</a><a href="#shop">Shop</a><a href="#about">About</a></nav>
+  <div class="actions"><button class="ownerbtn" onclick="ownerAccess()">Owner</button><button class="iconbtn" aria-label="Open cart" onclick="openCart()">Bag <span class="cartcount" id="count">0</span></button></div>
+</header>
+<main id="home">
+
+<section class="panel glass" id="ownerPanel">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+  <div><div class="eyebrow">Private store tools</div><h2>Owner dashboard</h2></div>
+  <button class="smallbtn" onclick="ownerLogout()">Log out</button>
+ </div>
+ <div class="admin-grid">
+  <div>
+   <label class="fieldlabel" for="pname">Product name</label><input class="field" id="pname" placeholder="e.g. Classic Hoodie">
+   <label class="fieldlabel" for="pprice">Price (₹)</label><input class="field" id="pprice" type="number" min="1" placeholder="e.g. 999">
+   <label class="fieldlabel" for="pcat">Category</label><select class="field" id="pcat"><option>Accessories</option><option>Home</option><option>Style</option></select>
+   <label class="fieldlabel" for="pdesc">Description</label><input class="field" id="pdesc" placeholder="Short product description">
+   <label class="fieldlabel" for="pemoji">Product icon (emoji)</label><input class="field" id="pemoji" class="field" value="🛍️">
+   <label class="fieldlabel" for="pimage">Product image (optional)</label><input class="field" id="pimage" type="file" accept="image/*">
+   <div class="admin-actions"><button class="primary" onclick="saveProduct()">Save product</button><button class="smallbtn" onclick="clearProductForm()">Clear</button></div>
+  </div>
+  <div>
+   <h3 style="margin-top:4px">Your products</h3><div id="adminProducts"></div>
+  </div>
+ </div>
+ <div class="divider" style="height:1px;background:#e6dcf2;margin:20px 0"></div>
+ <h3>Payment settings</h3>
+ <label class="fieldlabel" for="upiid">Your UPI ID</label><input class="field" id="upiid" placeholder="yourname@upi">
+ <label class="fieldlabel" for="payname">Payee / store name</label><input class="field" id="payname" placeholder="Milimistic Storez">
+ <label class="fieldlabel" for="codtoggle">Cash on Delivery</label><select class="field" id="codtoggle"><option value="yes">Enable COD</option><option value="no">Disable COD</option></select>
+ <div class="admin-actions"><button class="primary" onclick="saveSettings()">Save payment settings</button></div>
+ <div class="notice"><b>Payment setup note:</b> UPI checkout will open a UPI app with your UPI ID and order amount. This basic version does not verify payments automatically. Google Pay, PhonePe and Paytm are accessed through the customer's installed UPI app. Card payments require a payment gateway account (such as Razorpay) and a secure server integration. Never collect or store card numbers, CVV, UPI PIN or OTP in this page.</div>
+ <div class="notice"><b>Important:</b> This starter version saves products, settings and demo orders in this browser only. It has no secure owner authentication or online database. Anyone with access to this device/browser may access its data. Before taking real orders, connect a secure backend and payment gateway.</div>
+</section>
+
+<section class="hero">
+ <div><div class="eyebrow">A little glow in every detail</div><h1>Find your <span>everyday</span> favourites.</h1><p>Thoughtfully picked essentials, beautiful details and feel-good finds. Explore the collection and give your everyday a fresh touch.</p><button class="primary" onclick="document.querySelector('#shop').scrollIntoView({behavior:'smooth'})">Explore collection&nbsp; →</button></div>
+ <div class="heroart glass"><div class="float f1 glass">✧ Curated for you</div><div class="orb">🛍️</div><div class="float f2 glass">New season · 2026</div></div>
+</section>
+<section id="shop">
+ <div class="sectionhead"><div><div class="eyebrow">The collection</div><h2>Shop favourites</h2><p>Discover something lovely.</p></div></div>
+ <div class="tools"><input class="search" id="search" placeholder="Search products..." oninput="render()"><button class="chip active" data-cat="All" onclick="setCat('All',this)">All</button><button class="chip" data-cat="Accessories" onclick="setCat('Accessories',this)">Accessories</button><button class="chip" data-cat="Home" onclick="setCat('Home',this)">Home</button><button class="chip" data-cat="Style" onclick="setCat('Style',this)">Style</button></div>
+ <div class="grid" id="products"></div>
+</section>
+<section id="about" class="glass" style="margin-top:28px;padding:25px;border-radius:22px"><div class="eyebrow">About Milimistic Storez</div><h2 style="margin:8px 0">Simple things. Beautifully chosen.</h2><p style="color:var(--muted);line-height:1.7;margin-bottom:0">A demo storefront concept with a soft glass-inspired look. Add products to your bag and try the shopping experience. This sample does not process real payments or orders.</p></section>
+</main>
+<footer>© 2026 Milimistic Storez · Demo website</footer>
+</div>
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()"><aside class="drawer"><div class="drawerhead"><h2>Your bag</h2><button class="iconbtn" onclick="closeCart()">✕</button></div><div id="cartitems"></div><div class="total"><span>Total</span><span id="total">₹0</span></div><button class="primary" style="width:100%" onclick="startCheckout()">Continue to checkout</button><p style="color:#766d88;font-size:12px">Demo only — no real payment will be taken.</p></aside></div>
+
+<div class="overlay" id="checkoutOverlay"><section class="modalbox glass">
+ <div class="drawerhead"><h2>Checkout</h2><button class="iconbtn" onclick="closeCheckout()">✕</button></div>
+ <form id="checkoutForm" onsubmit="placeOrder(event)">
+  <label class="fieldlabel" for="custname">Full name</label><input class="field" id="custname" required>
+  <label class="fieldlabel" for="custphone">Mobile number</label><input class="field" id="custphone" type="tel" required>
+  <label class="fieldlabel" for="custaddress">Full delivery address</label><textarea class="field" id="custaddress" rows="3" required></textarea>
+  <h3>Choose payment method</h3>
+  <label class="payoption"><input type="radio" name="payment" value="UPI" checked> UPI (Google Pay / PhonePe / Paytm / other UPI app)</label>
+  <label class="payoption"><input type="radio" name="payment" value="COD" id="codRadio"> Cash on Delivery</label>
+  <div class="total"><span>Order total</span><span id="checkoutTotal">₹0</span></div>
+  <button class="primary" style="width:100%" type="submit">Place order</button>
+ </form>
+ <p class="notice">Demo checkout: orders are saved only in this browser. Do not use this for real customer payments until secure order storage and payment verification are configured.</p>
+</section></div>
+
+<script>
+const products=[
+{id:1,name:"Aura Ceramic Vase",cat:"Home",price:799,emoji:"🏺",desc:"A calm accent for your favourite corner.",tag:"Bestseller"},
+{id:2,name:"Everyday Tote",cat:"Accessories",price:599,emoji:"👜",desc:"Roomy, simple and ready to go.",tag:"Popular"},
+{id:3,name:"Cloud Desk Lamp",cat:"Home",price:1299,emoji:"💡",desc:"A warm glow for slow evenings.",tag:"New"},
+{id:4,name:"Minimal Watch",cat:"Style",price:1599,emoji:"⌚",desc:"A timeless detail for every day.",tag:"Trending"},
+{id:5,name:"Soft Knit Cap",cat:"Style",price:449,emoji:"🧢",desc:"A cosy finishing touch.",tag:""},
+{id:6,name:"Pearl Drop Earrings",cat:"Accessories",price:699,emoji:"💎",desc:"A little shine, day or night.",tag:"New"},
+{id:7,name:"Scented Candle",cat:"Home",price:399,emoji:"🕯️",desc:"Make room for a peaceful moment.",tag:""},
+{id:8,name:"Classic Sunglasses",cat:"Accessories",price:899,emoji:"🕶️",desc:"Your sunny-day essential.",tag:"Popular"}
+];
+let category="All",cart={};
+function money(n){return "₹"+n.toLocaleString("en-IN")}
+function setCat(c,el){category=c;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===el));render()}
+function render(){let q=document.getElementById("search").value.toLowerCase();let list=products.filter(p=>(category==="All"||p.cat===category)&&(p.name.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)));document.getElementById("products").innerHTML=list.map(p=>`<article class="product glass"><div class="photo"><span>${p.emoji}</span>${p.tag?`<span class="tag">${p.tag}</span>`:""}</div><h3>${p.name}</h3><p class="desc">${p.desc}</p><div class="buyrow"><span class="price">${money(p.price)}</span><button class="add" aria-label="Add ${p.name}" onclick="add(${p.id})">+</button></div></article>`).join("")||'<p style="color:#766d88">No products found.</p>'}
+function add(id){cart[id]=(cart[id]||0)+1;updateCart()}
+function change(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];updateCart()}
+function updateCart(){let qty=Object.values(cart).reduce((a,b)=>a+b,0),sum=0;document.getElementById("count").textContent=qty;document.getElementById("cartitems").innerHTML=Object.entries(cart).map(([id,n])=>{let p=products.find(x=>x.id==id);sum+=p.price*n;return `<div class="cartitem"><div><b>${p.name}</b><div style="color:#766d88;font-size:13px">${money(p.price)} × ${n}</div></div><div class="qty"><button onclick="change(${id},-1)">−</button> ${n} <button onclick="change(${id},1)">+</button></div></div>`}).join("")||'<p style="color:#766d88">Your bag is empty. Add something you love!</p>';document.getElementById("total").textContent=money(sum)}
+function openCart(){document.getElementById("overlay").classList.add("open");updateCart()}
+function closeCart(){document.getElementById("overlay").classList.remove("open")}
+render();updateCart();
+
+// Owner dashboard and local demo store management.
+const defaultProducts = products.slice();
+let editingProductId = null, ownerUnlocked = false;
+function loadStoreData(){
+ try{const saved=JSON.parse(localStorage.getItem("milimistic_products")||"null");if(saved&&Array.isArray(saved))products.splice(0,products.length,...saved)}catch(e){}
+}
+function ownerAccess(){
+ if(ownerUnlocked){document.getElementById("ownerPanel").classList.toggle("show");return}
+ const pin=prompt("Owner demo PIN (default: 2468). Change this before sharing the page:");
+ if(pin==="2468"){ownerUnlocked=true;document.getElementById("ownerPanel").classList.add("show");loadSettings();renderAdmin();document.getElementById("ownerPanel").scrollIntoView({behavior:"smooth"})}
+ else if(pin!==null)alert("Incorrect PIN.");
+}
+function ownerLogout(){ownerUnlocked=false;document.getElementById("ownerPanel").classList.remove("show")}
+function persistProducts(){localStorage.setItem("milimistic_products",JSON.stringify(products))}
+function clearProductForm(){editingProductId=null;["pname","pprice","pdesc"].forEach(id=>document.getElementById(id).value="");document.getElementById("pemoji").value="🛍️";document.getElementById("pimage").value=""}
+function saveProduct(){
+ const name=document.getElementById("pname").value.trim(),price=Number(document.getElementById("pprice").value);
+ if(!name||!Number.isFinite(price)||price<=0){alert("Enter a product name and a valid price.");return}
+ const file=document.getElementById("pimage").files[0];
+ const commit=(imageData)=>{
+  const existing=products.find(p=>p.id===editingProductId);
+  const item={id:editingProductId||Date.now(),name,price,cat:document.getElementById("pcat").value,desc:document.getElementById("pdesc").value.trim(),emoji:document.getElementById("pemoji").value||"🛍️",tag:"",image:imageData||(existing&&existing.image)||""};
+  if(existing)Object.assign(existing,item);else products.unshift(item);
+  persistProducts();render();renderAdmin();clearProductForm();alert("Product saved on this device.");
+ };
+ if(file){const reader=new FileReader();reader.onload=()=>commit(reader.result);reader.readAsDataURL(file)}else commit("");
+}
+function editProduct(id){
+ const p=products.find(x=>x.id===id);if(!p)return;editingProductId=id;
+ document.getElementById("pname").value=p.name;document.getElementById("pprice").value=p.price;document.getElementById("pcat").value=p.cat;document.getElementById("pdesc").value=p.desc;document.getElementById("pemoji").value=p.emoji||"🛍️";
+ document.getElementById("ownerPanel").scrollIntoView({behavior:"smooth"});
+}
+function deleteProduct(id){if(!confirm("Delete this product?"))return;const i=products.findIndex(x=>x.id===id);if(i>=0)products.splice(i,1);persistProducts();render();renderAdmin()}
+function renderAdmin(){const el=document.getElementById("adminProducts");if(!el)return;el.innerHTML=products.map(p=>`<div class="productadmin"><div><b>${p.name}</b><div style="font-size:12px;color:#766d88">${money(p.price)} · ${p.cat}</div></div><div><button class="smallbtn" onclick="editProduct(${p.id})">Edit</button><button class="smallbtn" onclick="deleteProduct(${p.id})">Delete</button></div></div>`).join("")||"<p>No products yet.</p>"}
+function saveSettings(){const settings={upi:document.getElementById("upiid").value.trim(),payee:document.getElementById("payname").value.trim()||"Milimistic Storez",cod:document.getElementById("codtoggle").value};localStorage.setItem("milimistic_settings",JSON.stringify(settings));alert("Payment settings saved on this device.")}
+function loadSettings(){let s={};try{s=JSON.parse(localStorage.getItem("milimistic_settings")||"{}")}catch(e){}document.getElementById("upiid").value=s.upi||"";document.getElementById("payname").value=s.payee||"Milimistic Storez";document.getElementById("codtoggle").value=s.cod||"yes"}
+function startCheckout(){
+ if(!Object.keys(cart).length){alert("Your bag is empty.");return}
+ let s={};try{s=JSON.parse(localStorage.getItem("milimistic_settings")||"{}")}catch(e){}
+ const cod=document.getElementById("codRadio");cod.disabled=s.cod==="no";cod.parentElement.style.opacity=cod.disabled?".45":"1";
+ document.getElementById("checkoutTotal").textContent=document.getElementById("total").textContent;
+ closeCart();document.getElementById("checkoutOverlay").classList.add("open");
+}
+function closeCheckout(){document.getElementById("checkoutOverlay").classList.remove("open")}
+function placeOrder(e){
+ e.preventDefault();if(!Object.keys(cart).length)return;
+ let s={};try{s=JSON.parse(localStorage.getItem("milimistic_settings")||"{}")}catch(e){}
+ const method=document.querySelector('input[name="payment"]:checked').value;
+ if(method==="UPI"&&!s.upi){alert("Owner has not added a UPI ID yet. Please choose COD or contact the store.");return}
+ if(method==="COD"&&s.cod==="no"){alert("Cash on Delivery is currently disabled.");return}
+ const items=Object.entries(cart).map(([id,qty])=>{const p=products.find(x=>x.id==id);return {name:p.name,price:p.price,qty}});
+ const total=items.reduce((a,p)=>a+p.price*p.qty,0),orderId="MSZ"+Date.now().toString().slice(-8);
+ const order={orderId,name:document.getElementById("custname").value,phone:document.getElementById("custphone").value,address:document.getElementById("custaddress").value,method,items,total,date:new Date().toISOString()};
+ const orders=JSON.parse(localStorage.getItem("milimistic_orders")||"[]");orders.push(order);localStorage.setItem("milimistic_orders",JSON.stringify(orders));
+ if(method==="UPI"){
+  const uri=`upi://pay?pa=${encodeURIComponent(s.upi)}&pn=${encodeURIComponent(s.payee||"Milimistic Storez")}&am=${total.toFixed(2)}&cu=INR&tn=${encodeURIComponent("Order "+orderId)}`;
+  alert("Your UPI app will open. Complete payment there. This demo cannot verify whether payment succeeded. Order reference: "+orderId);
+  window.location.href=uri;
+ }else alert("COD order saved in this browser. Order reference: "+orderId+". The store owner must confirm it manually.");
+ cart={};updateCart();closeCheckout();document.getElementById("checkoutForm").reset();
+}
+const oldRender=render;
+render=function(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const list=products.filter(p=>(category==="All"||p.cat===category)&&(p.name.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)));
+ document.getElementById("products").innerHTML=list.map(p=>`<article class="product glass"><div class="photo">${p.image?`<img src="${p.image}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;border-radius:15px">`:`<span>${p.emoji||"🛍️"}</span>`}${p.tag?`<span class="tag">${p.tag}</span>`:""}</div><h3>${p.name}</h3><p class="desc">${p.desc||""}</p><div class="buyrow"><span class="price">${money(p.price)}</span><button class="add" aria-label="Add ${p.name}" onclick="add(${p.id})">+</button></div></article>`).join("")||'<p style="color:#766d88">No products found.</p>';
+};
+loadStoreData();render();updateCart();
+
+</script>
+</body></html>
